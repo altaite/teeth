@@ -1,0 +1,226 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-ray CBCT Slices Presentation</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: #121212;
+            color: #e0e0e0;
+            margin: 0;
+            padding: 20px;
+        }
+        h1, h2, h3 {
+            color: #ffffff;
+            border-bottom: 1px solid #333;
+            padding-bottom: 10px;
+        }
+        .set-section {
+            margin-bottom: 50px;
+        }
+        .axis-section {
+            margin-bottom: 30px;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 0px;
+            margin-top: 15px;
+            border-top: 1px solid #333;
+            border-left: 1px solid #333;
+        }
+        .grid-item {
+            background-color: #1e1e1e;
+            text-align: center;
+            border-right: 1px solid #333;
+            border-bottom: 1px solid #333;
+            cursor: zoom-in;
+            box-sizing: border-box;
+        }
+        img {
+            width: 100%;
+            height: auto;
+            display: block;
+            image-rendering: pixelated;
+        }
+        .label {
+            font-size: 10px;
+            padding: 4px;
+            color: #888;
+            background: #000;
+        }
+        #preview-window {
+            position: fixed;
+            display: none;
+            z-index: 10000;
+            background: #000;
+            border: 2px solid #007bff;
+            box-shadow: 0 0 50px rgba(0,0,0,0.9);
+            pointer-events: none; /* Don't interfere with mouse events on grid */
+            image-rendering: pixelated;
+        }
+        #preview-window img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+        .controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.8);
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid #444;
+            z-index: 1000;
+            font-size: 12px;
+        }
+        .download-container {
+            margin: 15px 0 30px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: #1e1e1e;
+            padding: 10px 18px;
+            border-radius: 6px;
+            border: 1px solid #333;
+            width: fit-content;
+        }
+        .download-btn {
+            background: #007bff;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 13px;
+            transition: background 0.2s;
+        }
+        .download-btn:hover {
+            background: #0056b3;
+        }
+        .download-info {
+            color: #888;
+            font-size: 13px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="controls">
+        Zoom: <span id="scale-val">None</span>
+    </div>
+    <div id="preview-window">
+        <img id="preview-img" src="" alt="Preview">
+    </div>
+    <h1>X-ray CBCT Slices</h1>
+    <div style="background: #1e1e1e; padding: 20px; border-radius: 8px; border: 1px solid #333; margin-bottom: 30px; font-size: 15px; color: #ccc;">
+        <strong>How to view:</strong><br>
+        • <strong>Left Click:</strong> Click any image to see a larger view. Click again to zoom in further.<br>
+        • <strong>Right Click:</strong> Close the enlarged view.
+    </div>
+    
+        <div class="set-section">
+            <h2>4/7/2026 | Tooth #14 Pre-Op CBCT: Previous RCT & Symptomatic Apical Periodontitis</h2>
+            <div class="download-container">
+                <a href="https://drive.google.com/file/d/1vXyyNpGi9AM5xXGoBxZlRYIl9dNYsCg9/view?usp=sharing" target="_blank" class="download-btn">Download Full DICOM Dataset</a>
+                <span class="download-info">Original full DICOM dataset (includes ODViewer)</span>
+            </div>
+        <div class="axis-section"><h3>X-Axis (Sagittal/Coronal)</h3><div class="grid"><div class="grid-item"><img src="1_png/SLX-021.png" alt="SLX-021" loading="lazy"><div class="label">SLX-021</div></div><div class="grid-item"><img src="1_png/SLX-020.png" alt="SLX-020" loading="lazy"><div class="label">SLX-020</div></div><div class="grid-item"><img src="1_png/SLX-019.png" alt="SLX-019" loading="lazy"><div class="label">SLX-019</div></div><div class="grid-item"><img src="1_png/SLX-018.png" alt="SLX-018" loading="lazy"><div class="label">SLX-018</div></div><div class="grid-item"><img src="1_png/SLX-017.png" alt="SLX-017" loading="lazy"><div class="label">SLX-017</div></div><div class="grid-item"><img src="1_png/SLX-016.png" alt="SLX-016" loading="lazy"><div class="label">SLX-016</div></div><div class="grid-item"><img src="1_png/SLX-015.png" alt="SLX-015" loading="lazy"><div class="label">SLX-015</div></div><div class="grid-item"><img src="1_png/SLX-014.png" alt="SLX-014" loading="lazy"><div class="label">SLX-014</div></div><div class="grid-item"><img src="1_png/SLX-013.png" alt="SLX-013" loading="lazy"><div class="label">SLX-013</div></div><div class="grid-item"><img src="1_png/SLX-012.png" alt="SLX-012" loading="lazy"><div class="label">SLX-012</div></div><div class="grid-item"><img src="1_png/SLX-011.png" alt="SLX-011" loading="lazy"><div class="label">SLX-011</div></div><div class="grid-item"><img src="1_png/SLX-010.png" alt="SLX-010" loading="lazy"><div class="label">SLX-010</div></div><div class="grid-item"><img src="1_png/SLX-009.png" alt="SLX-009" loading="lazy"><div class="label">SLX-009</div></div><div class="grid-item"><img src="1_png/SLX-008.png" alt="SLX-008" loading="lazy"><div class="label">SLX-008</div></div><div class="grid-item"><img src="1_png/SLX-007.png" alt="SLX-007" loading="lazy"><div class="label">SLX-007</div></div><div class="grid-item"><img src="1_png/SLX-006.png" alt="SLX-006" loading="lazy"><div class="label">SLX-006</div></div><div class="grid-item"><img src="1_png/SLX-005.png" alt="SLX-005" loading="lazy"><div class="label">SLX-005</div></div><div class="grid-item"><img src="1_png/SLX-004.png" alt="SLX-004" loading="lazy"><div class="label">SLX-004</div></div><div class="grid-item"><img src="1_png/SLX-003.png" alt="SLX-003" loading="lazy"><div class="label">SLX-003</div></div><div class="grid-item"><img src="1_png/SLX-002.png" alt="SLX-002" loading="lazy"><div class="label">SLX-002</div></div><div class="grid-item"><img src="1_png/SLX-001.png" alt="SLX-001" loading="lazy"><div class="label">SLX-001</div></div><div class="grid-item"><img src="1_png/SLX+000.png" alt="SLX+000" loading="lazy"><div class="label">SLX+000</div></div><div class="grid-item"><img src="1_png/SLX+001.png" alt="SLX+001" loading="lazy"><div class="label">SLX+001</div></div><div class="grid-item"><img src="1_png/SLX+002.png" alt="SLX+002" loading="lazy"><div class="label">SLX+002</div></div><div class="grid-item"><img src="1_png/SLX+003.png" alt="SLX+003" loading="lazy"><div class="label">SLX+003</div></div><div class="grid-item"><img src="1_png/SLX+004.png" alt="SLX+004" loading="lazy"><div class="label">SLX+004</div></div><div class="grid-item"><img src="1_png/SLX+005.png" alt="SLX+005" loading="lazy"><div class="label">SLX+005</div></div><div class="grid-item"><img src="1_png/SLX+006.png" alt="SLX+006" loading="lazy"><div class="label">SLX+006</div></div><div class="grid-item"><img src="1_png/SLX+007.png" alt="SLX+007" loading="lazy"><div class="label">SLX+007</div></div><div class="grid-item"><img src="1_png/SLX+008.png" alt="SLX+008" loading="lazy"><div class="label">SLX+008</div></div><div class="grid-item"><img src="1_png/SLX+009.png" alt="SLX+009" loading="lazy"><div class="label">SLX+009</div></div><div class="grid-item"><img src="1_png/SLX+010.png" alt="SLX+010" loading="lazy"><div class="label">SLX+010</div></div><div class="grid-item"><img src="1_png/SLX+011.png" alt="SLX+011" loading="lazy"><div class="label">SLX+011</div></div><div class="grid-item"><img src="1_png/SLX+012.png" alt="SLX+012" loading="lazy"><div class="label">SLX+012</div></div><div class="grid-item"><img src="1_png/SLX+013.png" alt="SLX+013" loading="lazy"><div class="label">SLX+013</div></div><div class="grid-item"><img src="1_png/SLX+014.png" alt="SLX+014" loading="lazy"><div class="label">SLX+014</div></div><div class="grid-item"><img src="1_png/SLX+015.png" alt="SLX+015" loading="lazy"><div class="label">SLX+015</div></div><div class="grid-item"><img src="1_png/SLX+016.png" alt="SLX+016" loading="lazy"><div class="label">SLX+016</div></div><div class="grid-item"><img src="1_png/SLX+017.png" alt="SLX+017" loading="lazy"><div class="label">SLX+017</div></div><div class="grid-item"><img src="1_png/SLX+018.png" alt="SLX+018" loading="lazy"><div class="label">SLX+018</div></div><div class="grid-item"><img src="1_png/SLX+019.png" alt="SLX+019" loading="lazy"><div class="label">SLX+019</div></div><div class="grid-item"><img src="1_png/SLX+020.png" alt="SLX+020" loading="lazy"><div class="label">SLX+020</div></div><div class="grid-item"><img src="1_png/SLX+021.png" alt="SLX+021" loading="lazy"><div class="label">SLX+021</div></div></div></div><div class="axis-section"><h3>Y-Axis (Sagittal/Coronal)</h3><div class="grid"><div class="grid-item"><img src="1_png/SLY-021.png" alt="SLY-021" loading="lazy"><div class="label">SLY-021</div></div><div class="grid-item"><img src="1_png/SLY-020.png" alt="SLY-020" loading="lazy"><div class="label">SLY-020</div></div><div class="grid-item"><img src="1_png/SLY-019.png" alt="SLY-019" loading="lazy"><div class="label">SLY-019</div></div><div class="grid-item"><img src="1_png/SLY-018.png" alt="SLY-018" loading="lazy"><div class="label">SLY-018</div></div><div class="grid-item"><img src="1_png/SLY-017.png" alt="SLY-017" loading="lazy"><div class="label">SLY-017</div></div><div class="grid-item"><img src="1_png/SLY-016.png" alt="SLY-016" loading="lazy"><div class="label">SLY-016</div></div><div class="grid-item"><img src="1_png/SLY-015.png" alt="SLY-015" loading="lazy"><div class="label">SLY-015</div></div><div class="grid-item"><img src="1_png/SLY-014.png" alt="SLY-014" loading="lazy"><div class="label">SLY-014</div></div><div class="grid-item"><img src="1_png/SLY-013.png" alt="SLY-013" loading="lazy"><div class="label">SLY-013</div></div><div class="grid-item"><img src="1_png/SLY-012.png" alt="SLY-012" loading="lazy"><div class="label">SLY-012</div></div><div class="grid-item"><img src="1_png/SLY-011.png" alt="SLY-011" loading="lazy"><div class="label">SLY-011</div></div><div class="grid-item"><img src="1_png/SLY-010.png" alt="SLY-010" loading="lazy"><div class="label">SLY-010</div></div><div class="grid-item"><img src="1_png/SLY-009.png" alt="SLY-009" loading="lazy"><div class="label">SLY-009</div></div><div class="grid-item"><img src="1_png/SLY-008.png" alt="SLY-008" loading="lazy"><div class="label">SLY-008</div></div><div class="grid-item"><img src="1_png/SLY-007.png" alt="SLY-007" loading="lazy"><div class="label">SLY-007</div></div><div class="grid-item"><img src="1_png/SLY-006.png" alt="SLY-006" loading="lazy"><div class="label">SLY-006</div></div><div class="grid-item"><img src="1_png/SLY-005.png" alt="SLY-005" loading="lazy"><div class="label">SLY-005</div></div><div class="grid-item"><img src="1_png/SLY-004.png" alt="SLY-004" loading="lazy"><div class="label">SLY-004</div></div><div class="grid-item"><img src="1_png/SLY-003.png" alt="SLY-003" loading="lazy"><div class="label">SLY-003</div></div><div class="grid-item"><img src="1_png/SLY-002.png" alt="SLY-002" loading="lazy"><div class="label">SLY-002</div></div><div class="grid-item"><img src="1_png/SLY-001.png" alt="SLY-001" loading="lazy"><div class="label">SLY-001</div></div><div class="grid-item"><img src="1_png/SLY+000.png" alt="SLY+000" loading="lazy"><div class="label">SLY+000</div></div><div class="grid-item"><img src="1_png/SLY+001.png" alt="SLY+001" loading="lazy"><div class="label">SLY+001</div></div><div class="grid-item"><img src="1_png/SLY+002.png" alt="SLY+002" loading="lazy"><div class="label">SLY+002</div></div><div class="grid-item"><img src="1_png/SLY+003.png" alt="SLY+003" loading="lazy"><div class="label">SLY+003</div></div><div class="grid-item"><img src="1_png/SLY+004.png" alt="SLY+004" loading="lazy"><div class="label">SLY+004</div></div><div class="grid-item"><img src="1_png/SLY+005.png" alt="SLY+005" loading="lazy"><div class="label">SLY+005</div></div><div class="grid-item"><img src="1_png/SLY+006.png" alt="SLY+006" loading="lazy"><div class="label">SLY+006</div></div><div class="grid-item"><img src="1_png/SLY+007.png" alt="SLY+007" loading="lazy"><div class="label">SLY+007</div></div><div class="grid-item"><img src="1_png/SLY+008.png" alt="SLY+008" loading="lazy"><div class="label">SLY+008</div></div><div class="grid-item"><img src="1_png/SLY+009.png" alt="SLY+009" loading="lazy"><div class="label">SLY+009</div></div><div class="grid-item"><img src="1_png/SLY+010.png" alt="SLY+010" loading="lazy"><div class="label">SLY+010</div></div><div class="grid-item"><img src="1_png/SLY+011.png" alt="SLY+011" loading="lazy"><div class="label">SLY+011</div></div><div class="grid-item"><img src="1_png/SLY+012.png" alt="SLY+012" loading="lazy"><div class="label">SLY+012</div></div><div class="grid-item"><img src="1_png/SLY+013.png" alt="SLY+013" loading="lazy"><div class="label">SLY+013</div></div><div class="grid-item"><img src="1_png/SLY+014.png" alt="SLY+014" loading="lazy"><div class="label">SLY+014</div></div><div class="grid-item"><img src="1_png/SLY+015.png" alt="SLY+015" loading="lazy"><div class="label">SLY+015</div></div><div class="grid-item"><img src="1_png/SLY+016.png" alt="SLY+016" loading="lazy"><div class="label">SLY+016</div></div><div class="grid-item"><img src="1_png/SLY+017.png" alt="SLY+017" loading="lazy"><div class="label">SLY+017</div></div><div class="grid-item"><img src="1_png/SLY+018.png" alt="SLY+018" loading="lazy"><div class="label">SLY+018</div></div><div class="grid-item"><img src="1_png/SLY+019.png" alt="SLY+019" loading="lazy"><div class="label">SLY+019</div></div><div class="grid-item"><img src="1_png/SLY+020.png" alt="SLY+020" loading="lazy"><div class="label">SLY+020</div></div><div class="grid-item"><img src="1_png/SLY+021.png" alt="SLY+021" loading="lazy"><div class="label">SLY+021</div></div></div></div><div class="axis-section"><h3>Z-Axis (Axial)</h3><div class="grid"><div class="grid-item"><img src="1_png/SLZ-021.png" alt="SLZ-021" loading="lazy"><div class="label">SLZ-021</div></div><div class="grid-item"><img src="1_png/SLZ-020.png" alt="SLZ-020" loading="lazy"><div class="label">SLZ-020</div></div><div class="grid-item"><img src="1_png/SLZ-019.png" alt="SLZ-019" loading="lazy"><div class="label">SLZ-019</div></div><div class="grid-item"><img src="1_png/SLZ-018.png" alt="SLZ-018" loading="lazy"><div class="label">SLZ-018</div></div><div class="grid-item"><img src="1_png/SLZ-017.png" alt="SLZ-017" loading="lazy"><div class="label">SLZ-017</div></div><div class="grid-item"><img src="1_png/SLZ-016.png" alt="SLZ-016" loading="lazy"><div class="label">SLZ-016</div></div><div class="grid-item"><img src="1_png/SLZ-015.png" alt="SLZ-015" loading="lazy"><div class="label">SLZ-015</div></div><div class="grid-item"><img src="1_png/SLZ-014.png" alt="SLZ-014" loading="lazy"><div class="label">SLZ-014</div></div><div class="grid-item"><img src="1_png/SLZ-013.png" alt="SLZ-013" loading="lazy"><div class="label">SLZ-013</div></div><div class="grid-item"><img src="1_png/SLZ-012.png" alt="SLZ-012" loading="lazy"><div class="label">SLZ-012</div></div><div class="grid-item"><img src="1_png/SLZ-011.png" alt="SLZ-011" loading="lazy"><div class="label">SLZ-011</div></div><div class="grid-item"><img src="1_png/SLZ-010.png" alt="SLZ-010" loading="lazy"><div class="label">SLZ-010</div></div><div class="grid-item"><img src="1_png/SLZ-009.png" alt="SLZ-009" loading="lazy"><div class="label">SLZ-009</div></div><div class="grid-item"><img src="1_png/SLZ-008.png" alt="SLZ-008" loading="lazy"><div class="label">SLZ-008</div></div><div class="grid-item"><img src="1_png/SLZ-007.png" alt="SLZ-007" loading="lazy"><div class="label">SLZ-007</div></div><div class="grid-item"><img src="1_png/SLZ-006.png" alt="SLZ-006" loading="lazy"><div class="label">SLZ-006</div></div><div class="grid-item"><img src="1_png/SLZ-005.png" alt="SLZ-005" loading="lazy"><div class="label">SLZ-005</div></div><div class="grid-item"><img src="1_png/SLZ-004.png" alt="SLZ-004" loading="lazy"><div class="label">SLZ-004</div></div><div class="grid-item"><img src="1_png/SLZ-003.png" alt="SLZ-003" loading="lazy"><div class="label">SLZ-003</div></div><div class="grid-item"><img src="1_png/SLZ-002.png" alt="SLZ-002" loading="lazy"><div class="label">SLZ-002</div></div><div class="grid-item"><img src="1_png/SLZ-001.png" alt="SLZ-001" loading="lazy"><div class="label">SLZ-001</div></div><div class="grid-item"><img src="1_png/SLZ+000.png" alt="SLZ+000" loading="lazy"><div class="label">SLZ+000</div></div><div class="grid-item"><img src="1_png/SLZ+001.png" alt="SLZ+001" loading="lazy"><div class="label">SLZ+001</div></div><div class="grid-item"><img src="1_png/SLZ+002.png" alt="SLZ+002" loading="lazy"><div class="label">SLZ+002</div></div><div class="grid-item"><img src="1_png/SLZ+003.png" alt="SLZ+003" loading="lazy"><div class="label">SLZ+003</div></div><div class="grid-item"><img src="1_png/SLZ+004.png" alt="SLZ+004" loading="lazy"><div class="label">SLZ+004</div></div><div class="grid-item"><img src="1_png/SLZ+005.png" alt="SLZ+005" loading="lazy"><div class="label">SLZ+005</div></div><div class="grid-item"><img src="1_png/SLZ+006.png" alt="SLZ+006" loading="lazy"><div class="label">SLZ+006</div></div><div class="grid-item"><img src="1_png/SLZ+007.png" alt="SLZ+007" loading="lazy"><div class="label">SLZ+007</div></div><div class="grid-item"><img src="1_png/SLZ+008.png" alt="SLZ+008" loading="lazy"><div class="label">SLZ+008</div></div><div class="grid-item"><img src="1_png/SLZ+009.png" alt="SLZ+009" loading="lazy"><div class="label">SLZ+009</div></div><div class="grid-item"><img src="1_png/SLZ+010.png" alt="SLZ+010" loading="lazy"><div class="label">SLZ+010</div></div><div class="grid-item"><img src="1_png/SLZ+011.png" alt="SLZ+011" loading="lazy"><div class="label">SLZ+011</div></div><div class="grid-item"><img src="1_png/SLZ+012.png" alt="SLZ+012" loading="lazy"><div class="label">SLZ+012</div></div><div class="grid-item"><img src="1_png/SLZ+013.png" alt="SLZ+013" loading="lazy"><div class="label">SLZ+013</div></div><div class="grid-item"><img src="1_png/SLZ+014.png" alt="SLZ+014" loading="lazy"><div class="label">SLZ+014</div></div><div class="grid-item"><img src="1_png/SLZ+015.png" alt="SLZ+015" loading="lazy"><div class="label">SLZ+015</div></div><div class="grid-item"><img src="1_png/SLZ+016.png" alt="SLZ+016" loading="lazy"><div class="label">SLZ+016</div></div><div class="grid-item"><img src="1_png/SLZ+017.png" alt="SLZ+017" loading="lazy"><div class="label">SLZ+017</div></div><div class="grid-item"><img src="1_png/SLZ+018.png" alt="SLZ+018" loading="lazy"><div class="label">SLZ+018</div></div><div class="grid-item"><img src="1_png/SLZ+019.png" alt="SLZ+019" loading="lazy"><div class="label">SLZ+019</div></div><div class="grid-item"><img src="1_png/SLZ+020.png" alt="SLZ+020" loading="lazy"><div class="label">SLZ+020</div></div><div class="grid-item"><img src="1_png/SLZ+021.png" alt="SLZ+021" loading="lazy"><div class="label">SLZ+021</div></div></div></div></div>
+        <div class="set-section">
+            <h2>4/14/2026 | Tooth #14 Interim CBCT: 4-Canal Re-treatment (MB2 Located, DB/P Patency) & Ca(OH)2 Seal</h2>
+            <div class="download-container">
+                <a href="https://drive.google.com/file/d/1uP9HiXabA-dEogt7eHNu2JKI4D9aCLv8/view?usp=sharing" target="_blank" class="download-btn">Download Full DICOM Dataset</a>
+                <span class="download-info">Original full DICOM dataset (includes ODViewer)</span>
+            </div>
+        <div class="axis-section"><h3>X-Axis (Sagittal/Coronal)</h3><div class="grid"><div class="grid-item"><img src="2_png/SLX-021.png" alt="SLX-021" loading="lazy"><div class="label">SLX-021</div></div><div class="grid-item"><img src="2_png/SLX-020.png" alt="SLX-020" loading="lazy"><div class="label">SLX-020</div></div><div class="grid-item"><img src="2_png/SLX-019.png" alt="SLX-019" loading="lazy"><div class="label">SLX-019</div></div><div class="grid-item"><img src="2_png/SLX-018.png" alt="SLX-018" loading="lazy"><div class="label">SLX-018</div></div><div class="grid-item"><img src="2_png/SLX-017.png" alt="SLX-017" loading="lazy"><div class="label">SLX-017</div></div><div class="grid-item"><img src="2_png/SLX-016.png" alt="SLX-016" loading="lazy"><div class="label">SLX-016</div></div><div class="grid-item"><img src="2_png/SLX-015.png" alt="SLX-015" loading="lazy"><div class="label">SLX-015</div></div><div class="grid-item"><img src="2_png/SLX-014.png" alt="SLX-014" loading="lazy"><div class="label">SLX-014</div></div><div class="grid-item"><img src="2_png/SLX-013.png" alt="SLX-013" loading="lazy"><div class="label">SLX-013</div></div><div class="grid-item"><img src="2_png/SLX-012.png" alt="SLX-012" loading="lazy"><div class="label">SLX-012</div></div><div class="grid-item"><img src="2_png/SLX-011.png" alt="SLX-011" loading="lazy"><div class="label">SLX-011</div></div><div class="grid-item"><img src="2_png/SLX-010.png" alt="SLX-010" loading="lazy"><div class="label">SLX-010</div></div><div class="grid-item"><img src="2_png/SLX-009.png" alt="SLX-009" loading="lazy"><div class="label">SLX-009</div></div><div class="grid-item"><img src="2_png/SLX-008.png" alt="SLX-008" loading="lazy"><div class="label">SLX-008</div></div><div class="grid-item"><img src="2_png/SLX-007.png" alt="SLX-007" loading="lazy"><div class="label">SLX-007</div></div><div class="grid-item"><img src="2_png/SLX-006.png" alt="SLX-006" loading="lazy"><div class="label">SLX-006</div></div><div class="grid-item"><img src="2_png/SLX-005.png" alt="SLX-005" loading="lazy"><div class="label">SLX-005</div></div><div class="grid-item"><img src="2_png/SLX-004.png" alt="SLX-004" loading="lazy"><div class="label">SLX-004</div></div><div class="grid-item"><img src="2_png/SLX-003.png" alt="SLX-003" loading="lazy"><div class="label">SLX-003</div></div><div class="grid-item"><img src="2_png/SLX-002.png" alt="SLX-002" loading="lazy"><div class="label">SLX-002</div></div><div class="grid-item"><img src="2_png/SLX-001.png" alt="SLX-001" loading="lazy"><div class="label">SLX-001</div></div><div class="grid-item"><img src="2_png/SLX+000.png" alt="SLX+000" loading="lazy"><div class="label">SLX+000</div></div><div class="grid-item"><img src="2_png/SLX+001.png" alt="SLX+001" loading="lazy"><div class="label">SLX+001</div></div><div class="grid-item"><img src="2_png/SLX+002.png" alt="SLX+002" loading="lazy"><div class="label">SLX+002</div></div><div class="grid-item"><img src="2_png/SLX+003.png" alt="SLX+003" loading="lazy"><div class="label">SLX+003</div></div><div class="grid-item"><img src="2_png/SLX+004.png" alt="SLX+004" loading="lazy"><div class="label">SLX+004</div></div><div class="grid-item"><img src="2_png/SLX+005.png" alt="SLX+005" loading="lazy"><div class="label">SLX+005</div></div><div class="grid-item"><img src="2_png/SLX+006.png" alt="SLX+006" loading="lazy"><div class="label">SLX+006</div></div><div class="grid-item"><img src="2_png/SLX+007.png" alt="SLX+007" loading="lazy"><div class="label">SLX+007</div></div><div class="grid-item"><img src="2_png/SLX+008.png" alt="SLX+008" loading="lazy"><div class="label">SLX+008</div></div><div class="grid-item"><img src="2_png/SLX+009.png" alt="SLX+009" loading="lazy"><div class="label">SLX+009</div></div><div class="grid-item"><img src="2_png/SLX+010.png" alt="SLX+010" loading="lazy"><div class="label">SLX+010</div></div><div class="grid-item"><img src="2_png/SLX+011.png" alt="SLX+011" loading="lazy"><div class="label">SLX+011</div></div><div class="grid-item"><img src="2_png/SLX+012.png" alt="SLX+012" loading="lazy"><div class="label">SLX+012</div></div><div class="grid-item"><img src="2_png/SLX+013.png" alt="SLX+013" loading="lazy"><div class="label">SLX+013</div></div><div class="grid-item"><img src="2_png/SLX+014.png" alt="SLX+014" loading="lazy"><div class="label">SLX+014</div></div><div class="grid-item"><img src="2_png/SLX+015.png" alt="SLX+015" loading="lazy"><div class="label">SLX+015</div></div><div class="grid-item"><img src="2_png/SLX+016.png" alt="SLX+016" loading="lazy"><div class="label">SLX+016</div></div><div class="grid-item"><img src="2_png/SLX+017.png" alt="SLX+017" loading="lazy"><div class="label">SLX+017</div></div><div class="grid-item"><img src="2_png/SLX+018.png" alt="SLX+018" loading="lazy"><div class="label">SLX+018</div></div><div class="grid-item"><img src="2_png/SLX+019.png" alt="SLX+019" loading="lazy"><div class="label">SLX+019</div></div><div class="grid-item"><img src="2_png/SLX+020.png" alt="SLX+020" loading="lazy"><div class="label">SLX+020</div></div><div class="grid-item"><img src="2_png/SLX+021.png" alt="SLX+021" loading="lazy"><div class="label">SLX+021</div></div></div></div><div class="axis-section"><h3>Y-Axis (Sagittal/Coronal)</h3><div class="grid"><div class="grid-item"><img src="2_png/SLY-021.png" alt="SLY-021" loading="lazy"><div class="label">SLY-021</div></div><div class="grid-item"><img src="2_png/SLY-020.png" alt="SLY-020" loading="lazy"><div class="label">SLY-020</div></div><div class="grid-item"><img src="2_png/SLY-019.png" alt="SLY-019" loading="lazy"><div class="label">SLY-019</div></div><div class="grid-item"><img src="2_png/SLY-018.png" alt="SLY-018" loading="lazy"><div class="label">SLY-018</div></div><div class="grid-item"><img src="2_png/SLY-017.png" alt="SLY-017" loading="lazy"><div class="label">SLY-017</div></div><div class="grid-item"><img src="2_png/SLY-016.png" alt="SLY-016" loading="lazy"><div class="label">SLY-016</div></div><div class="grid-item"><img src="2_png/SLY-015.png" alt="SLY-015" loading="lazy"><div class="label">SLY-015</div></div><div class="grid-item"><img src="2_png/SLY-014.png" alt="SLY-014" loading="lazy"><div class="label">SLY-014</div></div><div class="grid-item"><img src="2_png/SLY-013.png" alt="SLY-013" loading="lazy"><div class="label">SLY-013</div></div><div class="grid-item"><img src="2_png/SLY-012.png" alt="SLY-012" loading="lazy"><div class="label">SLY-012</div></div><div class="grid-item"><img src="2_png/SLY-011.png" alt="SLY-011" loading="lazy"><div class="label">SLY-011</div></div><div class="grid-item"><img src="2_png/SLY-010.png" alt="SLY-010" loading="lazy"><div class="label">SLY-010</div></div><div class="grid-item"><img src="2_png/SLY-009.png" alt="SLY-009" loading="lazy"><div class="label">SLY-009</div></div><div class="grid-item"><img src="2_png/SLY-008.png" alt="SLY-008" loading="lazy"><div class="label">SLY-008</div></div><div class="grid-item"><img src="2_png/SLY-007.png" alt="SLY-007" loading="lazy"><div class="label">SLY-007</div></div><div class="grid-item"><img src="2_png/SLY-006.png" alt="SLY-006" loading="lazy"><div class="label">SLY-006</div></div><div class="grid-item"><img src="2_png/SLY-005.png" alt="SLY-005" loading="lazy"><div class="label">SLY-005</div></div><div class="grid-item"><img src="2_png/SLY-004.png" alt="SLY-004" loading="lazy"><div class="label">SLY-004</div></div><div class="grid-item"><img src="2_png/SLY-003.png" alt="SLY-003" loading="lazy"><div class="label">SLY-003</div></div><div class="grid-item"><img src="2_png/SLY-002.png" alt="SLY-002" loading="lazy"><div class="label">SLY-002</div></div><div class="grid-item"><img src="2_png/SLY-001.png" alt="SLY-001" loading="lazy"><div class="label">SLY-001</div></div><div class="grid-item"><img src="2_png/SLY+000.png" alt="SLY+000" loading="lazy"><div class="label">SLY+000</div></div><div class="grid-item"><img src="2_png/SLY+001.png" alt="SLY+001" loading="lazy"><div class="label">SLY+001</div></div><div class="grid-item"><img src="2_png/SLY+002.png" alt="SLY+002" loading="lazy"><div class="label">SLY+002</div></div><div class="grid-item"><img src="2_png/SLY+003.png" alt="SLY+003" loading="lazy"><div class="label">SLY+003</div></div><div class="grid-item"><img src="2_png/SLY+004.png" alt="SLY+004" loading="lazy"><div class="label">SLY+004</div></div><div class="grid-item"><img src="2_png/SLY+005.png" alt="SLY+005" loading="lazy"><div class="label">SLY+005</div></div><div class="grid-item"><img src="2_png/SLY+006.png" alt="SLY+006" loading="lazy"><div class="label">SLY+006</div></div><div class="grid-item"><img src="2_png/SLY+007.png" alt="SLY+007" loading="lazy"><div class="label">SLY+007</div></div><div class="grid-item"><img src="2_png/SLY+008.png" alt="SLY+008" loading="lazy"><div class="label">SLY+008</div></div><div class="grid-item"><img src="2_png/SLY+009.png" alt="SLY+009" loading="lazy"><div class="label">SLY+009</div></div><div class="grid-item"><img src="2_png/SLY+010.png" alt="SLY+010" loading="lazy"><div class="label">SLY+010</div></div><div class="grid-item"><img src="2_png/SLY+011.png" alt="SLY+011" loading="lazy"><div class="label">SLY+011</div></div><div class="grid-item"><img src="2_png/SLY+012.png" alt="SLY+012" loading="lazy"><div class="label">SLY+012</div></div><div class="grid-item"><img src="2_png/SLY+013.png" alt="SLY+013" loading="lazy"><div class="label">SLY+013</div></div><div class="grid-item"><img src="2_png/SLY+014.png" alt="SLY+014" loading="lazy"><div class="label">SLY+014</div></div><div class="grid-item"><img src="2_png/SLY+015.png" alt="SLY+015" loading="lazy"><div class="label">SLY+015</div></div><div class="grid-item"><img src="2_png/SLY+016.png" alt="SLY+016" loading="lazy"><div class="label">SLY+016</div></div><div class="grid-item"><img src="2_png/SLY+017.png" alt="SLY+017" loading="lazy"><div class="label">SLY+017</div></div><div class="grid-item"><img src="2_png/SLY+018.png" alt="SLY+018" loading="lazy"><div class="label">SLY+018</div></div><div class="grid-item"><img src="2_png/SLY+019.png" alt="SLY+019" loading="lazy"><div class="label">SLY+019</div></div><div class="grid-item"><img src="2_png/SLY+020.png" alt="SLY+020" loading="lazy"><div class="label">SLY+020</div></div><div class="grid-item"><img src="2_png/SLY+021.png" alt="SLY+021" loading="lazy"><div class="label">SLY+021</div></div></div></div><div class="axis-section"><h3>Z-Axis (Axial)</h3><div class="grid"><div class="grid-item"><img src="2_png/SLZ-021.png" alt="SLZ-021" loading="lazy"><div class="label">SLZ-021</div></div><div class="grid-item"><img src="2_png/SLZ-020.png" alt="SLZ-020" loading="lazy"><div class="label">SLZ-020</div></div><div class="grid-item"><img src="2_png/SLZ-019.png" alt="SLZ-019" loading="lazy"><div class="label">SLZ-019</div></div><div class="grid-item"><img src="2_png/SLZ-018.png" alt="SLZ-018" loading="lazy"><div class="label">SLZ-018</div></div><div class="grid-item"><img src="2_png/SLZ-017.png" alt="SLZ-017" loading="lazy"><div class="label">SLZ-017</div></div><div class="grid-item"><img src="2_png/SLZ-016.png" alt="SLZ-016" loading="lazy"><div class="label">SLZ-016</div></div><div class="grid-item"><img src="2_png/SLZ-015.png" alt="SLZ-015" loading="lazy"><div class="label">SLZ-015</div></div><div class="grid-item"><img src="2_png/SLZ-014.png" alt="SLZ-014" loading="lazy"><div class="label">SLZ-014</div></div><div class="grid-item"><img src="2_png/SLZ-013.png" alt="SLZ-013" loading="lazy"><div class="label">SLZ-013</div></div><div class="grid-item"><img src="2_png/SLZ-012.png" alt="SLZ-012" loading="lazy"><div class="label">SLZ-012</div></div><div class="grid-item"><img src="2_png/SLZ-011.png" alt="SLZ-011" loading="lazy"><div class="label">SLZ-011</div></div><div class="grid-item"><img src="2_png/SLZ-010.png" alt="SLZ-010" loading="lazy"><div class="label">SLZ-010</div></div><div class="grid-item"><img src="2_png/SLZ-009.png" alt="SLZ-009" loading="lazy"><div class="label">SLZ-009</div></div><div class="grid-item"><img src="2_png/SLZ-008.png" alt="SLZ-008" loading="lazy"><div class="label">SLZ-008</div></div><div class="grid-item"><img src="2_png/SLZ-007.png" alt="SLZ-007" loading="lazy"><div class="label">SLZ-007</div></div><div class="grid-item"><img src="2_png/SLZ-006.png" alt="SLZ-006" loading="lazy"><div class="label">SLZ-006</div></div><div class="grid-item"><img src="2_png/SLZ-005.png" alt="SLZ-005" loading="lazy"><div class="label">SLZ-005</div></div><div class="grid-item"><img src="2_png/SLZ-004.png" alt="SLZ-004" loading="lazy"><div class="label">SLZ-004</div></div><div class="grid-item"><img src="2_png/SLZ-003.png" alt="SLZ-003" loading="lazy"><div class="label">SLZ-003</div></div><div class="grid-item"><img src="2_png/SLZ-002.png" alt="SLZ-002" loading="lazy"><div class="label">SLZ-002</div></div><div class="grid-item"><img src="2_png/SLZ-001.png" alt="SLZ-001" loading="lazy"><div class="label">SLZ-001</div></div><div class="grid-item"><img src="2_png/SLZ+000.png" alt="SLZ+000" loading="lazy"><div class="label">SLZ+000</div></div><div class="grid-item"><img src="2_png/SLZ+001.png" alt="SLZ+001" loading="lazy"><div class="label">SLZ+001</div></div><div class="grid-item"><img src="2_png/SLZ+002.png" alt="SLZ+002" loading="lazy"><div class="label">SLZ+002</div></div><div class="grid-item"><img src="2_png/SLZ+003.png" alt="SLZ+003" loading="lazy"><div class="label">SLZ+003</div></div><div class="grid-item"><img src="2_png/SLZ+004.png" alt="SLZ+004" loading="lazy"><div class="label">SLZ+004</div></div><div class="grid-item"><img src="2_png/SLZ+005.png" alt="SLZ+005" loading="lazy"><div class="label">SLZ+005</div></div><div class="grid-item"><img src="2_png/SLZ+006.png" alt="SLZ+006" loading="lazy"><div class="label">SLZ+006</div></div><div class="grid-item"><img src="2_png/SLZ+007.png" alt="SLZ+007" loading="lazy"><div class="label">SLZ+007</div></div><div class="grid-item"><img src="2_png/SLZ+008.png" alt="SLZ+008" loading="lazy"><div class="label">SLZ+008</div></div><div class="grid-item"><img src="2_png/SLZ+009.png" alt="SLZ+009" loading="lazy"><div class="label">SLZ+009</div></div><div class="grid-item"><img src="2_png/SLZ+010.png" alt="SLZ+010" loading="lazy"><div class="label">SLZ+010</div></div><div class="grid-item"><img src="2_png/SLZ+011.png" alt="SLZ+011" loading="lazy"><div class="label">SLZ+011</div></div><div class="grid-item"><img src="2_png/SLZ+012.png" alt="SLZ+012" loading="lazy"><div class="label">SLZ+012</div></div><div class="grid-item"><img src="2_png/SLZ+013.png" alt="SLZ+013" loading="lazy"><div class="label">SLZ+013</div></div><div class="grid-item"><img src="2_png/SLZ+014.png" alt="SLZ+014" loading="lazy"><div class="label">SLZ+014</div></div><div class="grid-item"><img src="2_png/SLZ+015.png" alt="SLZ+015" loading="lazy"><div class="label">SLZ+015</div></div><div class="grid-item"><img src="2_png/SLZ+016.png" alt="SLZ+016" loading="lazy"><div class="label">SLZ+016</div></div><div class="grid-item"><img src="2_png/SLZ+017.png" alt="SLZ+017" loading="lazy"><div class="label">SLZ+017</div></div><div class="grid-item"><img src="2_png/SLZ+018.png" alt="SLZ+018" loading="lazy"><div class="label">SLZ+018</div></div><div class="grid-item"><img src="2_png/SLZ+019.png" alt="SLZ+019" loading="lazy"><div class="label">SLZ+019</div></div><div class="grid-item"><img src="2_png/SLZ+020.png" alt="SLZ+020" loading="lazy"><div class="label">SLZ+020</div></div><div class="grid-item"><img src="2_png/SLZ+021.png" alt="SLZ+021" loading="lazy"><div class="label">SLZ+021</div></div></div></div></div>
+
+    <script>
+        let currentMultiplier = 0;
+        const scaleDisplay = document.getElementById('scale-val');
+        const previewWindow = document.getElementById('preview-window');
+        const previewImg = document.getElementById('preview-img');
+
+        function updatePreviewPos(e, size) {
+            const margin = 15;
+            const vw = window.innerWidth;
+            const vh = window.innerHeight;
+            const mouseX = e.clientX;
+            const mouseY = e.clientY;
+
+            const spaceRight = vw - mouseX - margin;
+            const spaceLeft = mouseX - margin;
+            const spaceBottom = vh - mouseY - margin;
+            const spaceTop = mouseY - margin;
+
+            let x, y;
+            if (spaceRight >= spaceLeft) {
+                x = mouseX + margin;
+            } else {
+                x = mouseX - size - margin;
+            }
+
+            if (spaceBottom >= spaceTop) {
+                y = mouseY + margin;
+            } else {
+                y = mouseY - size - margin;
+            }
+
+            x = Math.max(margin, Math.min(x, vw - size - margin));
+            y = Math.max(margin, Math.min(y, vh - size - margin));
+
+            previewWindow.style.left = x + 'px';
+            previewWindow.style.top = y + 'px';
+        }
+
+        document.querySelectorAll('.grid-item').forEach(item => {
+            const img = item.querySelector('img');
+            
+            item.addEventListener('mouseenter', (e) => {
+                if (currentMultiplier > 0) {
+                    previewImg.src = img.src;
+                }
+            });
+
+            item.addEventListener('mousedown', (e) => {
+                if (e.button === 0) { // Left Click
+                    if (currentMultiplier === 0) {
+                        currentMultiplier = 3;
+                    } else {
+                        currentMultiplier += 1;
+                    }
+                    
+                    const rect = item.getBoundingClientRect();
+                    const size = rect.width * currentMultiplier;
+                    
+                    previewImg.src = img.src;
+                    previewWindow.style.display = 'block';
+                    previewWindow.style.width = size + 'px';
+                    previewWindow.style.height = size + 'px';
+                    scaleDisplay.textContent = currentMultiplier + 'x';
+                    updatePreviewPos(e, size);
+                } else if (e.button === 2) { // Right Click
+                    currentMultiplier = 0;
+                    previewWindow.style.display = 'none';
+                    scaleDisplay.textContent = 'None';
+                }
+            });
+
+            item.addEventListener('mousemove', (e) => {
+                if (currentMultiplier > 0) {
+                    const rect = item.getBoundingClientRect();
+                    const size = rect.width * currentMultiplier;
+                    updatePreviewPos(e, size);
+                }
+            });
+
+            item.addEventListener('contextmenu', (e) => {
+                e.preventDefault();
+            });
+        });
+    </script>
+</body>
+</html>
